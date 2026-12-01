@@ -3225,7 +3225,11 @@ window.addEventListener('popstate', ()=>{window._noPush=false;});
   if(path.startsWith('/product/')){
     const handle=path.replace('/product/','');
     const p=PRODUCTS.find(x=>x.shopifyHandle===handle);
-    if(p){_goProd(p.id);return;}
+    if(p){
+      window._noPush=true; try{ _goProd(p.id); } finally { window._noPush=false; }
+      history.replaceState({page:'product',id:p.id}, '', '/product/'+p.shopifyHandle);
+      return;
+    }
   }
   if(path.startsWith('/men')){
     filterCat('Sleep','men');return;
