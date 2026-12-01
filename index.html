@@ -3282,7 +3282,7 @@ function renderSimilar(p){
 
   grid.innerHTML = picks.map(item => {
     const imgContent = item.video
-      ? `<video class="similar-img" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"><source src="${item.video}" type="video/mp4" onerror="similarFail(this)"></video>`
+      ? `<video class="similar-img" autoplay muted loop playsinline preload="auto"${videoPoster(item.video)?' poster="'+videoPoster(item.video)+'"':''} style="width:100%;height:100%;object-fit:cover;display:block;background:var(--bg)"><source src="${item.video}" type="video/mp4" onerror="similarFail(this)"></video>`
       : `<img class="similar-img" src="${item.photo}" alt="${item.name} in ${item.colour}" data-photos="${(item.photos&&item.photos.length?item.photos:[item.photo]).join('|')}" onerror="similarFail(this)">`;
     return `<div class="similar-card" onclick="goProd(${item.id})">
       <div class="similar-img-wrap">${imgContent}</div>
@@ -3291,7 +3291,14 @@ function renderSimilar(p){
       <p class="similar-price" data-pen-price="${item.price}">${fmtPrice(item.price)}</p>
     </div>`;
   }).join('');
+  // Safari: make sure muted videos actually start
+  grid.querySelectorAll('video').forEach(v=>{ v.muted=true; v.setAttribute('muted',''); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); });
   trimSimilar();
+}
+function videoPoster(v){
+  // Still frame shown while a video loads (and if it cannot autoplay)
+  const m=/^summer-dress-(.+)\.mp4$/.exec(v||'');
+  return m ? 'dress-'+m[1]+'-poster.jpg' : '';
 }
 function trimSimilar(){
   const cards=[...document.querySelectorAll('#similarGrid .similar-card')];
