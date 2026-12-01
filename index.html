@@ -843,6 +843,25 @@ header.scrolled .logo-text {
 .sg-help:hover{opacity:0.8}
 @media(max-width:768px){.sg-step{flex-direction:column-reverse;align-items:flex-start;gap:14px}.sg-illu svg{width:96px;height:76px}}
 @media(max-width:768px){.sg-ov{align-items:flex-end}.sg-box{padding:40px 20px 32px;max-height:88vh}.sg-tabs{gap:32px}}
+
+/* Gallery viewer (one photo at a time, framed, caption bottom-left) */
+.gv{padding:72px 16px 16px;height:100vh;box-sizing:border-box;background:var(--white)}
+.gv-frame{height:100%;border:1px solid var(--border);display:grid;grid-template-columns:200px 1fr;box-sizing:border-box}
+.gv-side{border-right:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end;padding:16px 16px 14px;gap:12px}
+.gv-cap{display:flex;flex-direction:column;gap:2px;font-family:var(--sans);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;font-weight:300;color:var(--black);line-height:1.5}
+.gv-tech{display:flex;flex-direction:column;gap:2px;margin-top:10px;color:var(--grey)}
+.gv-count{font-family:var(--sans);font-size:10.5px;letter-spacing:0.06em;font-weight:300;color:var(--grey);white-space:nowrap}
+.gv-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:6% 8%;min-height:0;overflow:hidden}
+.gv-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;opacity:0;transition:opacity 0.35s ease}
+.gv-stage img.on{opacity:1}
+.gv-hit{position:absolute;top:0;bottom:0;width:50%;z-index:2}
+.gv-prev{left:0;cursor:w-resize}.gv-next{right:0;cursor:e-resize}
+@media(max-width:768px){
+  .gv{padding:64px 12px 12px;height:auto;min-height:100svh}
+  .gv-frame{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
+  .gv-side{order:2;border-right:0;border-top:1px solid var(--border);padding:12px 14px}
+  .gv-stage{order:1;padding:16px;height:calc(100svh - 150px)}
+}
 /* Mobile header icons (search, bag) */
 .mobile-icons{display:none}
 @media screen and (max-width: 768px){
@@ -1332,15 +1351,20 @@ img{image-rendering:auto;content-visibility:auto}
 
 <!-- ══════════ GALERIE ══════════ -->
 <div class="page" id="page-galerie">
-  <div class="gallery-grid" id="galleryGrid"></div>
-
-  <!-- Lightbox — no text, arrows only -->
-  <div class="lightbox" id="lightbox">
-    <button class="lb-close" onclick="closeLb()">×</button>
-    <button class="lb-prev" onclick="lbNav(-1)">‹</button>
-    <div class="lb-img-wrap" id="lbImgWrap"></div>
-    <button class="lb-next" onclick="lbNav(1)">›</button>
+  <div class="gv" id="galleryViewer">
+    <div class="gv-frame">
+      <aside class="gv-side">
+        <div class="gv-cap" id="gvCap"></div>
+        <div class="gv-count" id="gvCount"></div>
+      </aside>
+      <div class="gv-stage" id="gvStage">
+        <img id="gvImg" alt="">
+        <div class="gv-hit gv-prev" onclick="gvNav(-1)" aria-label="Previous"></div>
+        <div class="gv-hit gv-next" onclick="gvNav(1)" aria-label="Next"></div>
+      </div>
+    </div>
   </div>
+
 
   <footer>
     <div class="footer-grid">
@@ -1610,26 +1634,33 @@ const PRODUCTS = [{id:9, name:'The Carrier',      shopifyHandle:'the-carrier',  
 
 /* Gallery photos */
 const PHOTOS = [
-  {id:1, bg:'gp1',photo:'g1.jpg'},
-  {id:2, bg:'gp2',photo:'g2.jpg'},
-  {id:3, bg:'gp3',photo:'g3.jpg'},
-  {id:4, bg:'gp4',photo:'g4.jpg'},
-  {id:5, bg:'gp5',photo:'g5.jpg'},
-  {id:6, bg:'gp6',photo:'g6.jpg'},
-  {id:7, bg:'gp7',photo:'g7.jpg'},
-  {id:8, bg:'gp8',photo:'g8.jpg'},
-  {id:9, bg:'gp1',photo:'g9.jpg'},
-  {id:10,bg:'gp2',photo:'g10.jpg'},
-  {id:11,bg:'gp3',photo:'g11.jpg'},
-  {id:12,bg:'gp4',photo:'g12.jpg'},
-  {id:13,bg:'gp5',photo:'g13.jpg'},
-  {id:14,bg:'gp6',photo:'g14.jpg'},
-  {id:15,bg:'gp7',photo:'g15.jpg'},
-  {id:16,bg:'gp8',photo:'g16.jpg'},
-  {id:17,bg:'gp1',photo:'g17.jpg'},
-  {id:18,bg:'gp2',photo:'g18.jpg'},
-  {id:19,bg:'gp3',photo:'g19.jpg'},
-  {id:20,bg:'gp4',photo:'g20.jpg'},
+  // Huaraz 2026
+  {id:3, bg:'gp3', photo:'g3.jpg', place:'Huaraz', note:'En ruta', year:'2026'},
+  {id:8, bg:'gp8', photo:'g8.jpg', place:'Huaraz', note:'En ruta', year:'2026'},
+  {id:17, bg:'gp1', photo:'g17.jpg', place:'Huaraz', note:'En ruta', year:'2026'},
+  {id:9, bg:'gp1', photo:'g9.jpg', place:'Cordillera Blanca, Huaraz', note:'El Huascarán', year:'2026'},
+  {id:11, bg:'gp3', photo:'g11.jpg', place:'Cordillera Blanca, Huaraz', note:'Entre nubes', year:'2026'},
+  {id:14, bg:'gp6', photo:'g14.jpg', place:'Cordillera Blanca, Huaraz', note:'Las montañas', year:'2026'},
+  // Paracas 2026
+  {id:4, bg:'gp4', photo:'g4.jpg', place:'Reserva Nacional de Paracas', note:'Las aspas, rumbo a Ica', year:'2026'},
+  {id:13, bg:'gp5', photo:'g13.jpg', place:'Reserva Nacional de Paracas', note:'Intimar', year:'2026'},
+  {id:15, bg:'gp7', photo:'g15.jpg', place:'Paracas', note:'Intimar, el paraíso', year:'2026'},
+  {id:19, bg:'gp3', photo:'g19.jpg', place:'Paracas', note:'El muelle', year:'2026'},
+  // de Lavalle Spring Summer 2026
+  {id:5, bg:'gp5', photo:'g5.jpg', place:'Lima', note:'de Lavalle Spring Summer 2026', year:''},
+  {id:12, bg:'gp4', photo:'g12.jpg', place:'', note:'de Lavalle Spring Summer 2026', year:''},
+  {id:20, bg:'gp4', photo:'g20.jpg', place:'', note:'de Lavalle Spring Summer 2026', year:''},
+  {id:16, bg:'gp8', photo:'g16.jpg', place:'', note:'de Lavalle Swim, la primera fotografía', year:''},
+  // Paracas 2025
+  {id:1, bg:'gp1', photo:'g1.jpg', place:'Reserva Nacional de Paracas', note:'Fotografía de Juan Diego de Lavalle', year:'2025'},
+  // Northern Peru 2025
+  {id:6, bg:'gp6', photo:'g6.jpg', place:'Norte del Perú', note:'Los arrozales', year:'2025'},
+  // Stonington 2025
+  {id:2, bg:'gp2', photo:'g2.jpg', place:'Stonington, Connecticut', note:'El huerto', year:'2025'},
+  {id:10, bg:'gp2', photo:'g10.jpg', place:'Stonington, Connecticut', note:'El campo', year:'2025'},
+  {id:18, bg:'gp2', photo:'g18.jpg', place:'Stonington, Connecticut', note:'La vida en la granja', year:'2025'},
+  // Cañete
+  {id:7, bg:'gp7', photo:'g7.jpg', place:'Cañete', note:'La chacra', year:''},
 ];
 
 /* ── STATE ── */
@@ -2312,22 +2343,34 @@ function addToBag(){
 }
 
 /* ── GALERIE ── */
-function renderGalerie(){
-  lbPhotos=PHOTOS;
-  document.getElementById('galleryGrid').innerHTML=lbPhotos.map((p,i)=>`
-    <div class="g-cell" onclick="openLb(${i})">
-      <div class="g-cell-inner">
-        ${p.photo?`<img src="${p.photo}" alt="">`:`<div class="g-cell-fill ${p.bg}"></div>`}
-      </div>
-    </div>`).join('');
+let gvIdx=0;
+const GALLERY_CAMERA=['Nikon F3/T','28mm f/2.8 AI-S','Ilford HP5 Plus 400'];
+function renderGalerie(){ lbPhotos=PHOTOS; gvShow(gvIdx); }
+function gvShow(i){
+  const list=PHOTOS.filter(p=>p.photo); if(!list.length) return;
+  gvIdx=(i+list.length)%list.length;
+  const p=list[gvIdx], img=document.getElementById('gvImg');
+  img.classList.remove('on'); img.onload=()=>img.classList.add('on'); img.src=p.photo;
+  if(img.complete) img.classList.add('on');
+  const parts=[p.note,p.place,p.year].filter(Boolean);
+  document.getElementById('gvCap').innerHTML=parts.map(t=>`<span>${t}</span>`).join('')+`<span class="gv-tech">${(p.camera||GALLERY_CAMERA).map(t=>`<span>${t}</span>`).join('')}</span>`;
+  document.getElementById('gvCount').textContent=(gvIdx+1)+'/'+list.length;
+  const nx=new Image(); nx.src=list[(gvIdx+1)%list.length].photo;   // preload next
 }
-function openLb(i){lbIdx=i;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';updateLb()}
-function closeLb(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
-function lbNav(d){lbIdx=(lbIdx+d+lbPhotos.length)%lbPhotos.length;updateLb()}
-function updateLb(){
-  const p=lbPhotos[lbIdx],w=document.getElementById('lbImgWrap');
-  w.innerHTML=p.photo?`<img src="${p.photo}" alt="">`:`<div class="lb-fill ${p.bg}"></div>`;
-}
+function gvNav(d){ gvShow(gvIdx+d); }
+document.addEventListener('keydown',e=>{
+  const pg=document.getElementById('page-galerie');
+  if(!pg||!pg.classList.contains('active')) return;
+  if(e.key==='ArrowRight') gvNav(1);
+  if(e.key==='ArrowLeft') gvNav(-1);
+});
+(function(){
+  const st=document.getElementById('gvStage'); if(!st) return;
+  let x0=null,y0=null;
+  st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  st.addEventListener('touchend',e=>{ if(x0===null) return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ e.preventDefault(); gvNav(dx<0?1:-1); } },{passive:false});
+})();
 renderGalerie();
 
 /* ── CART ── */
@@ -2455,7 +2498,7 @@ function doSearch(q){
 
 /* ── MISC ── */
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeCart();closeLb()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeCart()}});
 window.addEventListener('scroll',()=>{
   const h=document.getElementById('mainHeader');
   const onHome=document.getElementById('page-home').classList.contains('active');
