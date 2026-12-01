@@ -1319,7 +1319,7 @@ img{image-rendering:auto;content-visibility:auto}
       <div class="acc"><button class="acc-btn" onclick="toggleAcc(this)"data-i18n-btn="prod_details">Details <span class="acc-icon">+</span></button><div class="acc-body" id="accDetails"></div></div>
       <div class="acc"><button class="acc-btn" onclick="toggleAcc(this)"data-i18n-btn="prod_size_fit">Size &amp; Fit <span class="acc-icon">+</span></button><div class="acc-body" id="accSizeFit"></div></div>
       <div class="acc"><button class="acc-btn" onclick="toggleAcc(this)">Material &amp; Care <span class="acc-icon">+</span></button><div class="acc-body" id="accCare"></div></div>
-      <div class="acc"><button class="acc-btn" onclick="toggleAcc(this)"data-i18n-btn="prod_shipping">Shipping &amp; Returns <span class="acc-icon">+</span></button><div class="acc-body"><span data-i18n="prod_shipping_body">Delivery is available for S/ 15, or you may collect your order at our workshop at no charge. Returns are not accepted. Exchanges are available for size and colour.</span></div></div>
+      <div class="acc"><button class="acc-btn" onclick="toggleAcc(this)"data-i18n-btn="prod_shipping">Shipping &amp; Returns <span class="acc-icon">+</span></button><div class="acc-body"><span data-i18n="prod_shipping_body">Delivery is available for S/15, or you may collect your order at our workshop at no charge. Returns are not accepted. Exchanges are available for size and colour.</span></div></div>
     </div>
   </div>
 
@@ -1425,7 +1425,7 @@ img{image-rendering:auto;content-visibility:auto}
       <div class="form-row full"><div class="fg"><label>Country</label><select><option>Peru</option><option>Colombia</option><option>Chile</option><option>Argentina</option><option>Spain</option><option>United States</option></select></div></div>
       <p class="ch-sec">Shipping method</p>
       <div class="ship-opts">
-        <div class="ship-opt" data-fee="15" onclick="pickShip(this)"><div class="ship-left"><div class="radio"><div class="radio-dot"></div></div><div><div class="ship-name" data-i18n="ship_delivery">Delivery</div><div class="ship-est" data-i18n="ship_delivery_est">Delivered to your address</div></div></div><div class="ship-price">S/ 15</div></div>
+        <div class="ship-opt" data-fee="15" onclick="pickShip(this)"><div class="ship-left"><div class="radio"><div class="radio-dot"></div></div><div><div class="ship-name" data-i18n="ship_delivery">Delivery</div><div class="ship-est" data-i18n="ship_delivery_est">Delivered to your address</div></div></div><div class="ship-price">S/15</div></div>
         <div class="ship-opt" data-fee="0" onclick="pickShip(this)"><div class="ship-left"><div class="radio on"><div class="radio-dot"></div></div><div><div class="ship-name" data-i18n="ship_pickup">Workshop pickup</div><div class="ship-est" data-i18n="ship_pickup_est">Collect your order at our workshop. We will send you the address after your order.</div></div></div><div class="ship-price" data-i18n="ship_free">No charge</div></div>
       </div>
       <p class="ch-sec">Payment</p>
@@ -1478,10 +1478,10 @@ img{image-rendering:auto;content-visibility:auto}
       <hr class="sum-div">
       <div class="promo-wrap"><input type="text" placeholder="Discount code"><button class="promo-apply">Apply</button></div>
       <hr class="sum-div">
-      <div class="sum-line"><span class="lbl">Subtotal</span><span id="sumSub">S/ 0</span></div>
+      <div class="sum-line"><span class="lbl">Subtotal</span><span id="sumSub">S/0</span></div>
       <div class="sum-line"><span class="lbl" data-i18n="ch_shipping">Shipping</span><span id="sumShip">—</span></div>
       <div class="sum-line"><span class="lbl">Taxes</span><span>Included</span></div>
-      <div class="sum-total"><span>Total</span><span id="sumTotal">S/ 0</span></div>
+      <div class="sum-total"><span>Total</span><span id="sumTotal">S/0</span></div>
     </div>
   </div>
 </div>
@@ -1492,7 +1492,7 @@ img{image-rendering:auto;content-visibility:auto}
   <div class="cart-hd"><span class="cart-hd-title" data-i18n="cart_title">Your Bag</span><button class="cart-x" onclick="closeCart()">×</button></div>
   <div class="cart-body" id="cartBody"></div>
   <div class="cart-ft" id="cartFt" style="display:none">
-    <div class="cart-sub"><span>Subtotal</span><span id="cartSub">S/ 0</span></div>
+    <div class="cart-sub"><span>Subtotal</span><span id="cartSub">S/0</span></div>
     <button class="cart-checkout-btn" onclick="sendWhatsAppCart()">Order via WhatsApp</button>
     <button class="cart-cont" onclick="closeCart()">Continue Shopping</button>
   </div>
@@ -1510,7 +1510,7 @@ img{image-rendering:auto;content-visibility:auto}
 <script>
 /* ══ CURRENCY — defined first so all render functions can use fmtPrice ══ */
 const COUNTRIES = [
-  {name:'Peru',           currency:'PEN', symbol:'S/ '},
+  {name:'Peru',           currency:'PEN', symbol:'S/'},
   {name:'United States',  currency:'USD', symbol:'US$ '},
   {name:'Argentina',      currency:'ARS', symbol:'AR$ '},
   {name:'Bolivia',        currency:'BOB', symbol:'Bs '},
@@ -1536,13 +1536,13 @@ let fxRates = {};
 let fxLoaded = false;
 
 function roundPrice(amount, currency){
-  // Soles are shown exactly (e.g. S/ 15 delivery); converted currencies round to the nearest 10
+  // Soles are shown exactly (e.g. S/15 delivery); converted currencies round to the nearest 10
   if(currency === 'PEN') return Math.round(amount);
   return Math.round(amount / 10) * 10;
 }
 function fmtPrice(penPrice){
   if(!fxLoaded || currentCountry.currency === 'PEN'){
-    return 'S/ ' + roundPrice(penPrice, 'PEN').toLocaleString();
+    return 'S/' + roundPrice(penPrice, 'PEN').toLocaleString();
   }
   const rate = fxRates[currentCountry.currency] || 1;
   const converted = roundPrice(penPrice * rate * 1.10, currentCountry.currency);
@@ -1564,6 +1564,7 @@ function fmtPrice(penPrice){
    Fetch via: /products/{handle}.json
 ══════════════════════════════════════ */
 const PRODUCTS = [{id:9, name:'The Carrier',      shopifyHandle:'the-carrier',      cat:'Wood',        colour:'Gingham',hex:'#7a3b4a', bg:'bg-wood',    section:'home',  price:450,  sizes:['One size'],            stock:{'One size':4},           badge:'',          photo:null, video:'wood-carrier.mp4', desc:'Firewood carrier in heavy-duty canvas with full-grain leather handles and brass rivets.'},
+  {id:80, name:'Ana Set', shopifyHandle:'ana-set-sky-stripe', cat:'Dresses', colour:'Sky Stripe', hex:'#8cadd4', bg:'bg-stone', section:'women', price:510, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', photo:'ana-set-sky-stripe-1.jpg', photos:['ana-set-sky-stripe-1.jpg','ana-set-sky-stripe-2.jpg','ana-set-sky-stripe-3.jpg','ana-set-sky-stripe-4.jpg'], desc:'Three-piece set in 100% Pima cotton: dress, short and belt. Mini shirt dress with a pointed collar, concealed placket with mother-of-pearl buttons and dropped shoulders. Short sleeves finished with a wide turned-back cuff. Loose A-line silhouette that falls freely from the shoulders; cinch it with the long self-tie belt for a defined waist. Concealed side-seam pockets. Relaxed wide-leg short with a shirred elastic waistband.'},
   {id:10, name:'The Blanket', shopifyHandle:'the-blanket', cat:'Alpaca', colour:'Ivory', hex:'#e0d8cc', bg:'bg-alpaca-p', section:'home', price:580, sizes:['90×200cm'], stock:{'90×200cm':6}, badge:'',          photo:null, desc:'100% Baby Alpaca. Hand-woven in Peru. Extraordinarily soft.'},
   {id:13, name:'The Short', shopifyHandle:'the-short-gingham', cat:'Pants & Shorts', colour:'Gingham', hex:'#7a3b4a', bg:'bg-ecru', section:'women', price:180, sizes:['XS','S','M','L'], stock:{XS:3,S:5,M:4,L:2}, badge:'', photo:'gingham2.jpg', photos:['gingham2.jpg','gingham3.jpg'], desc:'A simple short with an elasticated waist and easy, relaxed leg. Sits at the hip.'},
   {id:20, name:'The Short', shopifyHandle:'the-short-chocolate', cat:'Pants & Shorts', colour:'Chocolate', hex:'#3b2416', bg:'bg-wood', section:'women', price:180, sizes:['XS','S','M','L'], stock:{XS:3,S:5,M:4,L:2}, badge:'', photo:'short-chocolate-1.jpg', photos:['short-chocolate-1.jpg','short-chocolate-2.jpg'], desc:'A simple short with an elasticated waist and easy, relaxed leg. Sits at the hip.'},
@@ -1605,7 +1606,6 @@ const PRODUCTS = [{id:9, name:'The Carrier',      shopifyHandle:'the-carrier',  
   {id:63, name:'Summer Dress', shopifyHandle:'summer-dress-pink-silk', cat:'Dresses', colour:'Pink Silk', hex:'#f0c8c0', bg:'bg-ecru', section:'women', price:420, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', photo:'summer-dress-pink-silk-1.jpg', photos:['summer-dress-pink-silk-1.jpg','summer-dress-pink-silk-2.jpg','summer-dress-pink-silk-3.jpg'], video:'summer-dress-pink-silk.mp4', desc:'Mini dress in 100% cotton. Straight neckline with tie-shoulder straps. A-line skirt with a long self-tie belt at the waist. Fully lined in the same fabric.'},
   {id:64, name:'Summer Dress', shopifyHandle:'summer-dress-white-cloque', cat:'Dresses', colour:'White Cloqué', hex:'#f5f2ec', bg:'bg-ivory', section:'women', price:420, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', photo:'summer-dress-white-cloque-1.jpg', photos:['summer-dress-white-cloque-1.jpg','summer-dress-white-cloque-2.jpg','summer-dress-white-cloque-3.jpg'], video:'summer-dress-white-cloque.mp4', desc:'Mini dress in 100% cotton. Straight neckline with tie-shoulder straps. A-line skirt with a long self-tie belt at the waist. Fully lined in the same fabric.'},
   {id:65, name:'Summer Dress', shopifyHandle:'summer-dress-white-broderie', cat:'Dresses', colour:'White Broderie', hex:'#f5f2ec', bg:'bg-ivory', section:'women', price:420, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', photo:'summer-dress-white-broderie-1.jpg', photos:['summer-dress-white-broderie-1.jpg','summer-dress-white-broderie-2.jpg','summer-dress-white-broderie-3.jpg'], video:'summer-dress-white-broderie.mp4', desc:'Mini dress in 100% cotton. Straight neckline with tie-shoulder straps. A-line skirt with a long self-tie belt at the waist. Fully lined in the same fabric.'},
-  {id:80, name:'Ana Set', shopifyHandle:'ana-set-sky-stripe', cat:'Dresses', colour:'Sky Stripe', hex:'#8cadd4', bg:'bg-stone', section:'women', price:510, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', photo:'ana-set-sky-stripe-1.jpg', photos:['ana-set-sky-stripe-1.jpg','ana-set-sky-stripe-2.jpg','ana-set-sky-stripe-3.jpg','ana-set-sky-stripe-4.jpg'], desc:'Three-piece set in 100% Pima cotton: dress, short and belt. Mini shirt dress with a pointed collar, concealed placket with mother-of-pearl buttons and dropped shoulders. Short sleeves finished with a wide turned-back cuff. Loose A-line silhouette that falls freely from the shoulders; cinch it with the long self-tie belt for a defined waist. Concealed side-seam pockets. Relaxed wide-leg short with a shirred elastic waistband.'},
 ];
 
 /* Gallery photos */
@@ -2695,7 +2695,7 @@ const TRANSLATIONS = {
     prod_colour:'Colour', prod_size:'Size', prod_size_guide:'Size Guide',
     prod_add_bag:'Add to Bag', prod_save:'Save',
     prod_details:'Details', prod_size_fit:'Size & Fit', prod_shipping:'Shipping & Returns',
-    prod_shipping_body:"Delivery is available for S/ 15, or you may collect your order at our workshop at no charge. Returns are not accepted. Exchanges are available for size and colour.", ship_delivery:"Delivery", ship_delivery_est:"Delivered to your address", ship_pickup:"Workshop pickup", ship_pickup_est:"Collect your order at our workshop. We will send you the address after your order.", ship_free:"No charge",
+    prod_shipping_body:"Delivery is available for S/15, or you may collect your order at our workshop at no charge. Returns are not accepted. Exchanges are available for size and colour.", ship_delivery:"Delivery", ship_delivery_est:"Delivered to your address", ship_pickup:"Workshop pickup", ship_pickup_est:"Collect your order at our workshop. We will send you the address after your order.", ship_free:"No charge",
     filter_apply:'Apply', filter_clear:'Clear filters',
     filter_cat:'Category', filter_colour:'Colour', filter_size:'Size', filter_avail:'Availability',
     filter_by:'Filter By',
@@ -2715,7 +2715,7 @@ const TRANSLATIONS = {
     prod_colour:'Color', prod_size:'Talla', prod_size_guide:'Guía de tallas',
     prod_add_bag:'Añadir a la bolsa', prod_save:'Guardar',
     prod_details:'Detalles', prod_size_fit:'Talla y ajuste', prod_shipping:'Envío y devoluciones',
-    prod_shipping_body:"Delivery disponible por S/ 15, o puede recoger su pedido en nuestro taller sin costo. No se aceptan devoluciones. Se aceptan cambios de talla y color.", ship_delivery:"Delivery", ship_delivery_est:"Entrega en su dirección", ship_pickup:"Recojo en taller", ship_pickup_est:"Recoja su pedido en nuestro taller. Le enviaremos la dirección después de su compra.", ship_free:"Sin costo",
+    prod_shipping_body:"Delivery disponible por S/15, o puede recoger su pedido en nuestro taller sin costo. No se aceptan devoluciones. Se aceptan cambios de talla y color.", ship_delivery:"Delivery", ship_delivery_est:"Entrega en su dirección", ship_pickup:"Recojo en taller", ship_pickup_est:"Recoja su pedido en nuestro taller. Le enviaremos la dirección después de su compra.", ship_free:"Sin costo",
     filter_apply:'Aplicar', filter_clear:'Borrar filtros',
     filter_cat:'Categoría', filter_colour:'Color', filter_size:'Talla', filter_avail:'Disponibilidad',
     filter_by:'Filtrar por',
@@ -2734,7 +2734,7 @@ const TRANSLATIONS = {
     prod_colour:'Couleur', prod_size:'Taille', prod_size_guide:'Guide des tailles',
     prod_add_bag:'Ajouter au panier', prod_save:'Sauvegarder',
     prod_details:'Détails', prod_size_fit:'Taille & ajustement', prod_shipping:'Livraison & retours',
-    prod_shipping_body:"Livraison disponible pour S/ 15, ou retrait gratuit de votre commande à notre atelier. Les retours ne sont pas acceptés. Les échanges de taille et de couleur sont possibles.", ship_delivery:"Livraison", ship_delivery_est:"Livrée à votre adresse", ship_pickup:"Retrait à l’atelier", ship_pickup_est:"Retirez votre commande à notre atelier. Nous vous enverrons l’adresse après votre commande.", ship_free:"Sans frais",
+    prod_shipping_body:"Livraison disponible pour S/15, ou retrait gratuit de votre commande à notre atelier. Les retours ne sont pas acceptés. Les échanges de taille et de couleur sont possibles.", ship_delivery:"Livraison", ship_delivery_est:"Livrée à votre adresse", ship_pickup:"Retrait à l’atelier", ship_pickup_est:"Retirez votre commande à notre atelier. Nous vous enverrons l’adresse après votre commande.", ship_free:"Sans frais",
     filter_apply:'Appliquer', filter_clear:'Effacer les filtres',
     filter_cat:'Catégorie', filter_colour:'Couleur', filter_size:'Taille', filter_avail:'Disponibilité',
     filter_by:'Filtrer par',
@@ -2753,7 +2753,7 @@ const TRANSLATIONS = {
     prod_colour:'Colore', prod_size:'Taglia', prod_size_guide:'Guida alle taglie',
     prod_add_bag:'Aggiungi alla borsa', prod_save:'Salva',
     prod_details:'Dettagli', prod_size_fit:'Taglia & vestibilità', prod_shipping:'Spedizione & resi',
-    prod_shipping_body:"Consegna disponibile a S/ 15, oppure ritiro gratuito dell’ordine nel nostro laboratorio. Non si accettano resi. Sono possibili cambi di taglia e colore.", ship_delivery:"Consegna", ship_delivery_est:"Consegnata al tuo indirizzo", ship_pickup:"Ritiro in laboratorio", ship_pickup_est:"Ritira il tuo ordine nel nostro laboratorio. Ti invieremo l’indirizzo dopo l’ordine.", ship_free:"Senza costi",
+    prod_shipping_body:"Consegna disponibile a S/15, oppure ritiro gratuito dell’ordine nel nostro laboratorio. Non si accettano resi. Sono possibili cambi di taglia e colore.", ship_delivery:"Consegna", ship_delivery_est:"Consegnata al tuo indirizzo", ship_pickup:"Ritiro in laboratorio", ship_pickup_est:"Ritira il tuo ordine nel nostro laboratorio. Ti invieremo l’indirizzo dopo l’ordine.", ship_free:"Senza costi",
     filter_apply:'Applica', filter_clear:'Cancella filtri',
     filter_cat:'Categoria', filter_colour:'Colore', filter_size:'Taglia', filter_avail:'Disponibilità',
     filter_by:'Filtra per',
@@ -2772,7 +2772,7 @@ const TRANSLATIONS = {
     prod_colour:'Farbe', prod_size:'Größe', prod_size_guide:'Größentabelle',
     prod_add_bag:'In die Tasche', prod_save:'Speichern',
     prod_details:'Details', prod_size_fit:'Größe & Passform', prod_shipping:'Versand & Rückgabe',
-    prod_shipping_body:"Lieferung für S/ 15 oder kostenlose Abholung in unserem Atelier. Rückgaben sind nicht möglich. Ein Umtausch in Größe oder Farbe ist möglich.", ship_delivery:"Lieferung", ship_delivery_est:"Lieferung an Ihre Adresse", ship_pickup:"Abholung im Atelier", ship_pickup_est:"Holen Sie Ihre Bestellung in unserem Atelier ab. Die Adresse senden wir Ihnen nach Ihrer Bestellung.", ship_free:"Kostenlos",
+    prod_shipping_body:"Lieferung für S/15 oder kostenlose Abholung in unserem Atelier. Rückgaben sind nicht möglich. Ein Umtausch in Größe oder Farbe ist möglich.", ship_delivery:"Lieferung", ship_delivery_est:"Lieferung an Ihre Adresse", ship_pickup:"Abholung im Atelier", ship_pickup_est:"Holen Sie Ihre Bestellung in unserem Atelier ab. Die Adresse senden wir Ihnen nach Ihrer Bestellung.", ship_free:"Kostenlos",
     filter_apply:'Anwenden', filter_clear:'Filter löschen',
     filter_cat:'Kategorie', filter_colour:'Farbe', filter_size:'Größe', filter_avail:'Verfügbarkeit',
     filter_by:'Filtern nach',
@@ -2791,7 +2791,7 @@ const TRANSLATIONS = {
     prod_colour:'Cor', prod_size:'Tamanho', prod_size_guide:'Guia de tamanhos',
     prod_add_bag:'Adicionar à bolsa', prod_save:'Guardar',
     prod_details:'Detalhes', prod_size_fit:'Tamanho & ajuste', prod_shipping:'Envio & devoluções',
-    prod_shipping_body:"Entrega disponível por S/ 15, ou levantamento gratuito no nosso ateliê. Não são aceites devoluções. São aceites trocas de tamanho e cor.", ship_delivery:"Entrega", ship_delivery_est:"Entregue na sua morada", ship_pickup:"Levantamento no ateliê", ship_pickup_est:"Levante a sua encomenda no nosso ateliê. Enviaremos a morada após a sua encomenda.", ship_free:"Sem custo",
+    prod_shipping_body:"Entrega disponível por S/15, ou levantamento gratuito no nosso ateliê. Não são aceites devoluções. São aceites trocas de tamanho e cor.", ship_delivery:"Entrega", ship_delivery_est:"Entregue na sua morada", ship_pickup:"Levantamento no ateliê", ship_pickup_est:"Levante a sua encomenda no nosso ateliê. Enviaremos a morada após a sua encomenda.", ship_free:"Sem custo",
     filter_apply:'Aplicar', filter_clear:'Limpar filtros',
     filter_cat:'Categoria', filter_colour:'Cor', filter_size:'Tamanho', filter_avail:'Disponibilidade',
     filter_by:'Filtrar por',
@@ -2810,7 +2810,7 @@ const TRANSLATIONS = {
     prod_colour:'颜色', prod_size:'尺码', prod_size_guide:'尺码指南',
     prod_add_bag:'加入购物袋', prod_save:'保存',
     prod_details:'详情', prod_size_fit:'尺码与版型', prod_shipping:'配送与退货',
-    prod_shipping_body:"提供配送服务，运费 S/ 15；也可到我们的工作室免费自取。恕不退货，可更换尺码和颜色。", ship_delivery:"配送", ship_delivery_est:"送货上门", ship_pickup:"工作室自取", ship_pickup_est:"请到我们的工作室自取订单，下单后我们会将地址发送给您。", ship_free:"免费",
+    prod_shipping_body:"提供配送服务，运费 S/15；也可到我们的工作室免费自取。恕不退货，可更换尺码和颜色。", ship_delivery:"配送", ship_delivery_est:"送货上门", ship_pickup:"工作室自取", ship_pickup_est:"请到我们的工作室自取订单，下单后我们会将地址发送给您。", ship_free:"免费",
     filter_apply:'应用', filter_clear:'清除筛选',
     filter_cat:'类别', filter_colour:'颜色', filter_size:'尺码', filter_avail:'库存',
     filter_by:'筛选',
@@ -2829,7 +2829,7 @@ const TRANSLATIONS = {
     prod_colour:'カラー', prod_size:'サイズ', prod_size_guide:'サイズガイド',
     prod_add_bag:'バッグに追加', prod_save:'保存',
     prod_details:'詳細', prod_size_fit:'サイズとフィット', prod_shipping:'配送と返品',
-    prod_shipping_body:"配送は S/ 15、または当アトリエにて無料でお受け取りいただけます。返品は承っておりません。サイズ・カラーの交換は可能です。", ship_delivery:"配送", ship_delivery_est:"ご指定の住所へお届け", ship_pickup:"アトリエ受け取り", ship_pickup_est:"ご注文の品は当アトリエでお受け取りいただけます。住所はご注文後にお送りします。", ship_free:"無料",
+    prod_shipping_body:"配送は S/15、または当アトリエにて無料でお受け取りいただけます。返品は承っておりません。サイズ・カラーの交換は可能です。", ship_delivery:"配送", ship_delivery_est:"ご指定の住所へお届け", ship_pickup:"アトリエ受け取り", ship_pickup_est:"ご注文の品は当アトリエでお受け取りいただけます。住所はご注文後にお送りします。", ship_free:"無料",
     filter_apply:'適用', filter_clear:'フィルターをクリア',
     filter_cat:'カテゴリー', filter_colour:'カラー', filter_size:'サイズ', filter_avail:'在庫',
     filter_by:'絞り込み',
@@ -2848,7 +2848,7 @@ const TRANSLATIONS = {
     prod_colour:'색상', prod_size:'사이즈', prod_size_guide:'사이즈 가이드',
     prod_add_bag:'백에 추가', prod_save:'저장',
     prod_details:'상세정보', prod_size_fit:'사이즈 & 핏', prod_shipping:'배송 & 반품',
-    prod_shipping_body:"배송은 S/ 15이며, 저희 작업실에서 무료로 수령하실 수도 있습니다. 반품은 불가하며, 사이즈 및 색상 교환은 가능합니다.", ship_delivery:"배송", ship_delivery_est:"지정 주소로 배송", ship_pickup:"작업실 수령", ship_pickup_est:"저희 작업실에서 주문품을 수령하실 수 있습니다. 주소는 주문 후 보내 드립니다.", ship_free:"무료",
+    prod_shipping_body:"배송은 S/15이며, 저희 작업실에서 무료로 수령하실 수도 있습니다. 반품은 불가하며, 사이즈 및 색상 교환은 가능합니다.", ship_delivery:"배송", ship_delivery_est:"지정 주소로 배송", ship_pickup:"작업실 수령", ship_pickup_est:"저희 작업실에서 주문품을 수령하실 수 있습니다. 주소는 주문 후 보내 드립니다.", ship_free:"무료",
     filter_apply:'적용', filter_clear:'필터 지우기',
     filter_cat:'카테고리', filter_colour:'색상', filter_size:'사이즈', filter_avail:'재고',
     filter_by:'필터',
@@ -2867,7 +2867,7 @@ const TRANSLATIONS = {
     prod_colour:'اللون', prod_size:'المقاس', prod_size_guide:'دليل المقاسات',
     prod_add_bag:'أضف إلى الحقيبة', prod_save:'حفظ',
     prod_details:'تفاصيل', prod_size_fit:'المقاس والملاءمة', prod_shipping:'الشحن والإرجاع',
-    prod_shipping_body:"التوصيل متاح مقابل S/ 15، أو يمكنكِ استلام طلبكِ من مشغلنا دون رسوم. لا نقبل الإرجاع، ويمكن استبدال المقاس واللون.", ship_delivery:"التوصيل", ship_delivery_est:"التوصيل إلى عنوانكِ", ship_pickup:"الاستلام من المشغل", ship_pickup_est:"استلمي طلبكِ من مشغلنا. سنرسل إليكِ العنوان بعد الطلب.", ship_free:"دون رسوم",
+    prod_shipping_body:"التوصيل متاح مقابل S/15، أو يمكنكِ استلام طلبكِ من مشغلنا دون رسوم. لا نقبل الإرجاع، ويمكن استبدال المقاس واللون.", ship_delivery:"التوصيل", ship_delivery_est:"التوصيل إلى عنوانكِ", ship_pickup:"الاستلام من المشغل", ship_pickup_est:"استلمي طلبكِ من مشغلنا. سنرسل إليكِ العنوان بعد الطلب.", ship_free:"دون رسوم",
     filter_apply:'تطبيق', filter_clear:'مسح الفلاتر',
     filter_cat:'الفئة', filter_colour:'اللون', filter_size:'المقاس', filter_avail:'التوفر',
     filter_by:'تصفية حسب',
@@ -2886,7 +2886,7 @@ const TRANSLATIONS = {
     prod_colour:'Цвет', prod_size:'Размер', prod_size_guide:'Таблица размеров',
     prod_add_bag:'Добавить в сумку', prod_save:'Сохранить',
     prod_details:'Детали', prod_size_fit:'Размер и посадка', prod_shipping:'Доставка и возврат',
-    prod_shipping_body:"Доставка — S/ 15, либо бесплатный самовывоз из нашей мастерской. Возврат не принимается. Возможен обмен размера и цвета.", ship_delivery:"Доставка", ship_delivery_est:"Доставка по вашему адресу", ship_pickup:"Самовывоз из мастерской", ship_pickup_est:"Заберите заказ в нашей мастерской. Адрес мы отправим после оформления заказа.", ship_free:"Бесплатно",
+    prod_shipping_body:"Доставка — S/15, либо бесплатный самовывоз из нашей мастерской. Возврат не принимается. Возможен обмен размера и цвета.", ship_delivery:"Доставка", ship_delivery_est:"Доставка по вашему адресу", ship_pickup:"Самовывоз из мастерской", ship_pickup_est:"Заберите заказ в нашей мастерской. Адрес мы отправим после оформления заказа.", ship_free:"Бесплатно",
     filter_apply:'Применить', filter_clear:'Сбросить фильтры',
     filter_cat:'Категория', filter_colour:'Цвет', filter_size:'Размер', filter_avail:'Наличие',
     filter_by:'Фильтровать по',
@@ -3337,7 +3337,7 @@ function renderSimilar(p){
       <div class="info">
         <span class="num">01</span>
         <h2>The Summer Set</h2>
-        <p class="price">S/ 510</p>
+        <p class="price">S/510</p>
         <p class="desc">Vestido camisero relajado con cuello suave y estructurado, y botonadura oculta al frente. Mangas cortas con puños vueltos profundos. Cinturón anudado a la cintura y falda ligeramente acampanada. Es un set que viene con vestido, short y cinturón.</p>
         <ul class="facts">
           <li>Tela: 100% algodón Pima</li>
@@ -3365,7 +3365,7 @@ function renderSimilar(p){
       <div class="info">
         <span class="num">02</span>
         <h2>Summer Mini Dress</h2>
-        <p class="price">S/ 420</p>
+        <p class="price">S/420</p>
         <p class="desc">Minivestido de 100% algodón. Escote recto con tirantes anudados en los hombros. Falda en A con cinturón largo anudado a la cintura. Forrado completamente en la misma tela.</p>
 
         <p class="label">Elija un color</p>
@@ -3409,7 +3409,7 @@ function renderSimilar(p){
       <div class="info">
         <span class="num">03</span>
         <h2>The Swimsuit</h2>
-        <p class="price">S/ 320</p>
+        <p class="price">S/320</p>
         <p class="desc">Escote bajo en U y tirantes anchos. Corte alto en la pierna. Acabado con costuras de contraste en los bordes.</p>
         <ul class="facts">
           <li>Colores: Cobalt, Black Polka Dot, Red Polka Dot, Navy Micro Dot, Red, Red Stripe</li>
@@ -3443,7 +3443,7 @@ function renderSimilar(p){
       <div class="info">
         <span class="num">04</span>
         <h2>The Sleep Set</h2>
-        <p class="price">S/ 480</p>
+        <p class="price">S/480</p>
         <p class="desc">Pijama de dos piezas. Camisa relajada con cuello de muesca, botonadura central, botones de nácar y puños anchos con abertura. Pantalón de pierna ancha con cintura elástica fruncida, bragueta funcional y aberturas laterales. Se pueden añadir iniciales.</p>
         <ul class="facts">
           <li>Tela: 100% algodón Pima</li>
