@@ -1114,12 +1114,11 @@ img{image-rendering:auto;content-visibility:auto}
           <p class="home-cat-name">The Carrier</p>
         </div>
       </div>
-      <div class="home-cat-item coming-soon" style="pointer-events:none;opacity:0.7">
-        <div class="home-cat-img" style="position:relative"><div class="home-cat-img-fill bg-alpaca-p"></div><div class="coming-soon-overlay"><span class="coming-soon-label">Coming Soon</span></div></div>
+      <div class="home-cat-item" onclick="goProd(81)" style="cursor:pointer">
+        <div class="home-cat-img" style="position:relative;overflow:hidden"><img src="hair-pin-1.jpg" alt="The Hair Pin" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" onerror="this.closest('.home-cat-item').remove()"></div>
         <div class="home-cat-info">
-          <p class="home-cat-label">Baby Alpaca</p>
-          <p class="home-cat-name">The Blanket</p>
-          <p class="home-cat-price" style="color:var(--grey);letter-spacing:0.1em;font-size:10px;text-transform:uppercase">Coming Soon</p>
+          <p class="home-cat-label">Bull Horn · Limited Edition</p>
+          <p class="home-cat-name">The Hair Pin</p>
         </div>
       </div>
 
@@ -1277,7 +1276,7 @@ img{image-rendering:auto;content-visibility:auto}
       </div>
     </div>
     <div class="info-col">
-      <div class="prod-bc"><span onclick="goWomen()">Women</span><span>·</span><span id="prodBcCat" onclick="goWomen()">Ready to Wear</span></div>
+      <div class="prod-bc"><span id="prodBcSec" onclick="goWomen()">Women</span><span>·</span><span id="prodBcCat" onclick="goWomen()">Ready to Wear</span></div>
       <h1 class="prod-title" id="prodTitle">—</h1>
       <p class="prod-price-lg" id="prodPrice">—</p>
       <p class="f-label" data-i18n="prod_colour">Colour</p>
@@ -1544,8 +1543,8 @@ function fmtPrice(penPrice){
    Fetch via: /products/{handle}.json
 ══════════════════════════════════════ */
 const PRODUCTS = [{id:9, name:'The Carrier',      shopifyHandle:'the-carrier',      cat:'Wood',        colour:'Gingham',hex:'#7a3b4a', bg:'bg-wood',    section:'home',  price:450,  sizes:['One size'],            stock:{'One size':4},           badge:'',          photo:null, video:'wood-carrier.mp4', desc:'Firewood carrier in heavy-duty canvas with full-grain leather handles and brass rivets.'},
-  {id:80, name:'Ana Set', shopifyHandle:'ana-set-sky-stripe', cat:'Dresses', colour:'Sky Stripe', hex:'#8cadd4', bg:'bg-stone', section:'women', price:510, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', photo:'ana-set-sky-stripe-1.jpg', photos:['ana-set-sky-stripe-1.jpg','ana-set-sky-stripe-2.jpg','ana-set-sky-stripe-3.jpg','ana-set-sky-stripe-4.jpg'], desc:'Three-piece set in 100% Pima cotton: dress, short and belt. Mini shirt dress with a pointed collar, concealed placket with mother-of-pearl buttons and dropped shoulders. Short sleeves finished with a wide turned-back cuff. Loose A-line silhouette that falls freely from the shoulders; cinch it with the long self-tie belt for a defined waist. Concealed side-seam pockets. Relaxed wide-leg short with a shirred elastic waistband.'},
-  {id:10, name:'The Blanket', shopifyHandle:'the-blanket', cat:'Alpaca', colour:'Ivory', hex:'#e0d8cc', bg:'bg-alpaca-p', section:'home', price:580, sizes:['90×200cm'], stock:{'90×200cm':6}, badge:'',          photo:null, desc:'100% Baby Alpaca. Hand-woven in Peru. Extraordinarily soft.'},
+  {id:81, name:'The Hair Pin', shopifyHandle:'the-hair-pin', cat:'Horn', colour:'Natural', hex:'#3a2a20', bg:'bg-wood', section:'home', price:130, sizes:['One size'], stock:{'One size':17}, badge:'', photo:'hair-pin-1.jpg', photos:['hair-pin-1.jpg','hair-pin-2.jpg','hair-pin-3.jpg','hair-pin-4.jpg'], desc:'Hand-carved from natural bull horn and polished by hand. No two are alike: each piece carries its own grain and tone. A limited edition of 17 pieces.'},
+  {id:80, name:'Ana Set', shopifyHandle:'ana-set-sky-stripe', cat:'Dresses', colour:'Sky Stripe', hex:'#8cadd4', bg:'bg-stone', section:'women', price:510, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', photo:'ana-set-sky-stripe-1.jpg', photos:['ana-set-sky-stripe-1.jpg','ana-set-sky-stripe-2.jpg','ana-set-sky-stripe-3.jpg','ana-set-sky-stripe-4.jpg','ana-set-sky-stripe-5.jpg'], desc:'Three-piece set in 100% Pima cotton: dress, short and belt. Mini shirt dress with a pointed collar, concealed placket with mother-of-pearl buttons and dropped shoulders. Short sleeves finished with a wide turned-back cuff. Loose A-line silhouette that falls freely from the shoulders; cinch it with the long self-tie belt for a defined waist. Concealed side-seam pockets. Relaxed wide-leg short with a shirred elastic waistband.'},
   {id:13, name:'The Short', shopifyHandle:'the-short-gingham', cat:'Pants & Shorts', colour:'Gingham', hex:'#7a3b4a', bg:'bg-ecru', section:'women', price:180, sizes:['XS','S','M','L'], stock:{XS:3,S:5,M:4,L:2}, badge:'', photo:'gingham2.jpg', photos:['gingham2.jpg','gingham3.jpg'], desc:'A simple short with an elasticated waist and easy, relaxed leg. Sits at the hip.'},
   {id:20, name:'The Short', shopifyHandle:'the-short-chocolate', cat:'Pants & Shorts', colour:'Chocolate', hex:'#3b2416', bg:'bg-wood', section:'women', price:180, sizes:['XS','S','M','L'], stock:{XS:3,S:5,M:4,L:2}, badge:'', photo:'short-chocolate-1.jpg', photos:['short-chocolate-1.jpg','short-chocolate-2.jpg'], desc:'A simple short with an elasticated waist and easy, relaxed leg. Sits at the hip.'},
   {id:21, name:'The Short', shopifyHandle:'the-short-swissdot', cat:'Pants & Shorts', colour:'White Polka Swiss Dot', hex:'#f5f5f5', bg:'bg-ivory', section:'women', price:180, sizes:['XS','S','M','L'], stock:{XS:0,S:0,M:0,L:0}, badge:'', photo:'short-swissdot-1.jpg', photos:['short-swissdot-1.jpg','short-swissdot-2.jpg','short-swissdot-3.jpg'], desc:'A simple short with an elasticated waist and easy, relaxed leg. Sits at the hip.'},
@@ -1563,13 +1562,13 @@ const PRODUCTS = [{id:9, name:'The Carrier',      shopifyHandle:'the-carrier',  
   {id:76, name:'The Bikini', shopifyHandle:'bikini-blue-pin-dot', cat:'Swim', sub:'The Bikini', colour:'Blue Pin Dot', hex:'#1a2740', bg:'bg-black-p', section:'women', price:280, sizes:['XS','S','M'], stock:{XS:5,S:5,M:5}, badge:'', photo:'bikini-blue-pin-dot-1.jpg', photos:['bikini-blue-pin-dot-1.jpg','bikini-blue-pin-dot-2.jpg','bikini-blue-pin-dot-3.jpg','bikini-blue-pin-dot-4.jpg'], desc:'Triangle top with tie straps at the neck and back. Tie sides at the bottom.'},
   {id:77, name:'The Bikini', shopifyHandle:'bikini-black', cat:'Swim', sub:'The Bikini', colour:'Black', hex:'#181610', bg:'bg-black-p', section:'women', price:280, sizes:['XS','S','M'], stock:{XS:5,S:5,M:5}, badge:'', photo:'bikini-black-1.jpg', photos:['bikini-black-1.jpg','bikini-black-2.jpg','bikini-black-3.jpg','bikini-black-4.jpg'], desc:'Triangle top with tie straps at the neck and back. Tie sides at the bottom.'},
   {id:78, name:'The Bikini', shopifyHandle:'bikini-black-polka-dot', cat:'Swim', sub:'The Bikini', colour:'Black Polka Dot', hex:'#181610', bg:'bg-black-p', section:'women', price:280, sizes:['XS','S','M'], stock:{XS:5,S:5,M:5}, badge:'', photo:'bikini-black-polka-dot-1.jpg', photos:['bikini-black-polka-dot-1.jpg','bikini-black-polka-dot-2.jpg','bikini-black-polka-dot-3.jpg'], desc:'Triangle top with tie straps at the neck and back. Tie sides at the bottom.'},
-  {id:79, name:'The Swimsuit', shopifyHandle:'swimsuit-blue-pin-dot', cat:'Swim', sub:'The Swimsuit', colour:'Blue Pin Dot', hex:'#1a2740', bg:'bg-black-p', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:5,S:0,M:5}, badge:'', photo:'swim-blue-pin-dot-1.jpg', photos:['swim-blue-pin-dot-1.jpg','swim-blue-pin-dot-2.jpg','swim-blue-pin-dot-3.jpg','swim-blue-pin-dot-4.jpg'], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
+  {id:79, name:'The Swimsuit', shopifyHandle:'swimsuit-blue-pin-dot', cat:'Swim', sub:'The Swimsuit', colour:'Blue Pin Dot', hex:'#1a2740', bg:'bg-black-p', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:1,S:0,M:1}, badge:'', photo:'swim-blue-pin-dot-1.jpg', photos:['swim-blue-pin-dot-1.jpg','swim-blue-pin-dot-2.jpg','swim-blue-pin-dot-3.jpg','swim-blue-pin-dot-4.jpg'], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
   {id:60, name:'The Swimsuit', shopifyHandle:'swimsuit-black-polka-dot', cat:'Swim', sub:'The Swimsuit', colour:'Black Polka Dot', hex:'#181610', bg:'bg-black-p', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:5,S:5,M:5}, badge:'', photo:'swim-black-polka-dot-1.jpg', photos:['swim-black-polka-dot-1.jpg','swim-black-polka-dot-2.jpg','swim-black-polka-dot-3.jpg','swim-black-polka-dot-4.jpg','swim-black-polka-dot-5.jpg','swim-black-polka-dot-6.jpg'], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
   {id:57, name:'The Swimsuit', shopifyHandle:'swimsuit-awning-stripe', cat:'Swim', sub:'The Swimsuit', colour:'Candy Cane', hex:'#b83232', bg:'bg-ecru', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:5,S:5,M:5}, badge:'', photo:'swim-red-marine-1.jpg', photos:['swim-red-marine-1.jpg','swim-red-marine-2.jpg','swim-red-marine-3.jpg','swim-red-marine-4.jpg'], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
   {id:52, name:'The Swimsuit', shopifyHandle:'swimsuit-red', cat:'Swim', sub:'The Swimsuit', colour:'Red', hex:'#8B1A1A', bg:'bg-black-p', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:5,S:0,M:5}, badge:'', photo:'swim-red-1.jpg', photos:['swim-red-1.jpg','swim-red-2.jpg','swim-red-3.jpg','swim-red-4.jpg'], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
   {id:56, name:'The Swimsuit', shopifyHandle:'swimsuit-navy-blue', cat:'Swim', sub:'The Swimsuit', colour:'Navy Blue', hex:'#1a2740', bg:'bg-black-p', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:5,S:5,M:5}, badge:'', photo:'swim-navy-1.jpg', photos:['swim-navy-1.jpg','swim-navy-2.jpg','swim-navy-3.jpg','swim-navy-4.jpg','swim-navy-5.jpg','swim-navy-6.jpg'], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
   {id:51, name:'The Swimsuit', shopifyHandle:'swimsuit-black', cat:'Swim', sub:'The Swimsuit', colour:'Black', hex:'#181610', bg:'bg-black-p', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:5,S:5,M:5}, badge:'', photo:'', photos:[], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
-  {id:54, name:'The Swimsuit', shopifyHandle:'swimsuit-red-polka', cat:'Swim', sub:'The Swimsuit', colour:'Red Polka Dot', hex:'#8B1A1A', bg:'bg-black-p', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:5,S:5,M:5}, badge:'', photo:'swim-red-polka-1.jpg', photos:['swim-red-polka-1.jpg','swim-red-polka-2.jpg','swim-red-polka-3.jpg','swim-red-polka-4.jpg'], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
+  {id:54, name:'The Swimsuit', shopifyHandle:'swimsuit-red-polka', cat:'Swim', sub:'The Swimsuit', colour:'Red Polka Dot', hex:'#8B1A1A', bg:'bg-black-p', section:'women', price:320, sizes:['XS','S','M'], stock:{XS:1,S:0,M:1}, badge:'', photo:'swim-red-polka-1.jpg', photos:['swim-red-polka-1.jpg','swim-red-polka-2.jpg','swim-red-polka-3.jpg','swim-red-polka-4.jpg'], desc:'Scoop-neck one-piece with fixed wide straps and a high-cut leg. Deep open back. Fully lined through the front.'},
   {id:58, name:'The Sleep Set', shopifyHandle:'sleep-set-sky-dobby-stripe', cat:'Sleep', colour:'Sky Dobby Stripe', hex:'#a8c4d8', bg:'bg-stone', section:'women', price:480, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', photo:'sleep-shirt-sky-dobby-stripe-1.jpg', photos:['sleep-shirt-sky-dobby-stripe-1.jpg','sleep-shirt-sky-dobby-stripe-2.jpg','sleep-shirt-sky-dobby-stripe-3.jpg','sleep-shirt-sky-dobby-stripe-4.jpg','sleep-pant-sky-dobby-stripe-1.jpg','sleep-pant-sky-dobby-stripe-2.jpg','sleep-pant-sky-dobby-stripe-3.jpg'], desc:'Two-piece sleep set in 100% Pima cotton. Relaxed shirt with notch collar, center button placket, mother-of-pearl buttons and wide cuffs with slit opening. Wide-leg pant with gathered elastic waistband, functional fly and side slits.'},
   {id:32, name:'The Sleep Set', shopifyHandle:'sleep-set-marina-stripe', cat:'Sleep', colour:'Marina Stripe', hex:'#c8d8e8', bg:'bg-stone', section:'women', price:480, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', desc:'Two-piece sleep set in 100% Pima cotton. Relaxed shirt with notch collar, center button placket, mother-of-pearl buttons and wide cuffs with slit opening. Wide-leg pant with gathered elastic waistband, functional fly and side slits.'},
   {id:33, name:'The Sleep Set', shopifyHandle:'sleep-set-baby-blue-dobby', cat:'Sleep', colour:'Baby Blue Dobby', hex:'#b8ccd8', bg:'bg-stone', section:'women', price:480, sizes:['XS','S','M','L'], stock:{XS:5,S:5,M:5,L:5}, badge:'', desc:'Two-piece sleep set in 100% Pima cotton. Relaxed shirt with notch collar, center button placket, mother-of-pearl buttons and wide cuffs with slit opening. Wide-leg pant with gathered elastic waistband, functional fly and side slits.'},
@@ -1701,6 +1700,11 @@ function goProd(id){
       sizeFit: 'One size.',
       care: 'Wipe clean with a damp cloth. Do not machine wash. Condition leather handles occasionally with a natural leather balm.'
     },
+    'The Hair Pin': {
+      details: '100% natural bull horn.\nHandmade.\nEach piece is unique; grain and colour vary.\n\nLimited edition of 17 pieces.',
+      sizeFit: null,
+      care: 'Natural horn. Avoid prolonged contact with water and keep away from direct heat. Wipe with a soft, dry cloth. To restore its shine, apply a drop of natural oil occasionally.'
+    },
     'The Blanket': {
       details: '100% Baby Alpaca. Hand-woven in Peru.',
       sizeFit: '90 × 200 cm.',
@@ -1708,9 +1712,13 @@ function goProd(id){
     },
   };
   const copy = PROD_COPY[p.name] || {};
+  {const bs=document.getElementById('prodBcSec'),bc=document.getElementById('prodBcCat');
+   if(bs&&bc){if(p.section==='home'){bs.textContent='Home';bs.onclick=goHomePage;bc.textContent=p.cat;bc.onclick=goHomePage;}
+   else if(p.section==='men'){bs.textContent='Men';bs.onclick=goMen;bc.textContent='Ready to Wear';bc.onclick=goMen;}
+   else{bs.textContent='Women';bs.onclick=goWomen;bc.textContent='Ready to Wear';bc.onclick=goWomen;}}}
   document.getElementById('accDetails').textContent = copy.details || '';
   const sfEl = document.getElementById('accSizeFit');
-  if(sfEl) sfEl.textContent = copy.sizeFit || '';
+  if(sfEl){ sfEl.textContent = copy.sizeFit || ''; sfEl.parentElement.style.display = (copy.sizeFit===null) ? 'none' : ''; }
   const careEl = document.getElementById('accCare');
   if(careEl) careEl.textContent = copy.care || '';
   const gd=document.getElementById('galleryDisplay');
